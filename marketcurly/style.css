@@ -1,0 +1,334 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+/* 헤더 영역 */
+header {
+    width: 100%;
+    border-bottom: 1px solid #eee;
+}
+
+.header-container {
+    width: 1200px;
+    height: 100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+/* 🔹 상단 미니바 (회원가입 / 로그인 / 고객센터) */
+.top-bar {
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.top-bar .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 6px 10px;
+}
+
+.top-bar ul {
+    display: flex;
+    list-style: none;
+    gap: 12px;
+}
+
+.top-bar li {
+    position: relative;
+    font-size: 13px;
+    color: #555;
+}
+
+.top-bar li:not(:last-child)::after {
+    content: "|";
+    color: #ccc;
+    position: absolute;
+    right: -7px;
+    top: 0;
+}
+
+.top-bar a {
+    text-decoration: none;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.top-bar a:hover {
+    color: #5f0080;
+}
+
+/* 고객센터 드롭다운 초기 숨김 + 올바른 표시 */
+.top-bar li.customer-center {
+    position: relative;
+    cursor: pointer;
+}
+
+.top-bar li.customer-center::after {
+    content: "▼";
+    font-size: 10px;
+    color: #999;
+    margin-left: 5px;
+    transition: transform 0.2s;
+}
+
+.top-bar li.customer-center:hover::after {
+    transform: rotate(180deg);
+}
+
+/* ✅ 기본은 안 보이게 (display: none;) */
+.dropdown {
+    display: none !important; /* 강제 비표시 */
+    position: absolute;
+    top: 22px;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    min-width: 130px;
+    z-index: 100;
+}
+
+/* 드롭다운 항목 스타일 */
+.dropdown li {
+    border: none;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.dropdown li a {
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+}
+
+.dropdown li a:hover {
+    color: #5f0080;
+}
+
+/* ✅ 마우스 올릴 때만 표시 */
+.top-bar li.customer-center:hover .dropdown {
+    display: block !important;
+}
+
+
+
+/* 로고 */
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #7c2bb9;
+    margin-right: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+/* 마켓컬리 / 뷰티컬리 메뉴 */
+.kurly-menu a {
+    color: #666;
+    font-size: 18px;
+    padding: 0 10px;
+    text-decoration: none;
+}
+
+.kurly-menu a.active {
+    color: #5f0080;
+    font-weight: 600;
+}
+
+.kurly-menu .divider {
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    background: #ccc;
+    vertical-align: middle;
+}
+
+/* 검색창 수정 */
+.search-area {
+    display: flex;
+    align-items: center;
+    border: 1px solid #5f0080;
+    border-radius: 6px; /* ← 변경됨 */
+    padding: 5px 20px;
+    width: 450px;
+    height: 55px;
+    margin-left: -150px; /* ← 왼쪽으로 이동 */
+}
+
+
+.search-area input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 15px;
+}
+
+.search-area button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.search-area button img{
+    width: 25px;
+    height: 25px;
+}
+
+/* 오른쪽 아이콘 */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    top: 2px; /* 검색창보다 살짝 아래 */
+    right: 35px;
+}
+
+.header-icons img {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.search-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 20px; /* 검색창과 간격 */
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* 프로모션 영역 */
+.promo-banner {
+    width: 100%;
+    height: 300px;
+    background-color: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.main-menu {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.main-menu .inner {
+    max-width: 1200px;
+    height: 35px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 전체 메뉴바 */
+.menu-bar {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    width: 100%;
+}
+
+.menu-bar .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center; /* 세로 중앙 정렬 */
+    padding: 0 15px;
+    height: 40px; /* 메뉴 전체 높이 */
+}
+
+/* 샛별·하루 배송안내 */
+.delivery-info {
+    margin-left: auto; /* 오른쪽 끝으로 정렬 */
+}
+
+.delivery-info a {
+    text-decoration: none;
+    color: #5f0080;
+    font-weight: 550;
+    font-size: 14px;
+    border: 1px solid #e2d4f0;
+    border-radius: 20px;
+    padding: 5px 14px;
+    transition: all 0.2s ease;
+}
+
+.delivery-info a:hover {
+    background-color: #f3e8ff;
+    color: #4a0072;
+}
+
+
+/* 전체 카테고리 */
+.category-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 250px; /* 독립 조절 가능 */
+    padding: 0 10px;
+}
+
+.category-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 60px; /* 메뉴 높이와 맞춤 */
+    position: relative;
+    left: -20px;
+}
+
+.category-menu .hamburger-icon {
+    width: 17px;
+    height: 25px;
+    position: relative;
+    left: -25px;
+}
+
+/* 신상품 / 베스트 / 알림쇼핑 / 특가 메뉴 */
+.main-menu {
+    display: flex;
+    align-items: center;
+    gap: 120px; /* 항목 간격 */
+    list-style: none;
+    margin-left: 30px; /* 카테고리와 간격 */
+}
+
+.main-menu li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 60px; /* 메뉴 높이와 맞춤 */
+    padding: 0px 10px;
+}
+
+.main-menu li a:hover {
+    color: #5f0080;
+}
+
+
